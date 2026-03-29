@@ -9,46 +9,46 @@ export interface Example {
 export const examples: Example[] = [
   {
     id: 'tech-evolution',
-    name: '技术演进史',
-    description: '展示互联网技术发展历程',
-    userMessage: '请帮我生成关于互联网技术演进史的幻灯片，包含从Web 1.0到AI时代的关键里程碑',
+    name: 'Technology Evolution History',
+    description: 'Showcasing the development of internet technologies',
+    userMessage: 'Please generate a presentation on the history of internet technology evolution, covering key milestones from Web 1.0 to the AI era.',
     slides: `infographic list-row-horizontal-icon-arrow
 data
-  title 互联网技术演进史
-  desc 从Web 1.0到AI时代的关键里程碑
+  title Internet Technology Evolution
+  desc Key milestones from Web 1.0 to the AI era
   items
     - time 1991
       label Web 1.0
-      desc Tim Berners-Lee发布首个网站，开启互联网时代
+      desc Tim Berners-Lee publishes the first website, starting the internet age
       icon mdi/web
     - time 2004
       label Web 2.0
-      desc 社交媒体和用户生成内容成为主流
+      desc Social media and user-generated content become mainstream
       icon mdi/account-multiple
     - time 2007
-      label 移动互联网
-      desc iPhone发布，智能手机改变世界
+      label Mobile Internet
+      desc iPhone launch changes the world with smartphones
       icon mdi/cellphone
     - time 2015
-      label 云原生时代
-      desc 容器化和微服务架构广泛应用
+      label Cloud Native Era
+      desc Widespread use of containerization and microservices architecture
       icon mdi/cloud
     - time 2020
-      label 低代码平台
-      desc 可视化开发降低技术门槛
+      label Low-Code Platforms
+      desc Visual development lowers technical barriers
       icon mdi/application-brackets
     - time 2023
-      label AI大模型
-      desc ChatGPT引爆生成式AI革命
+      label Large AI Models
+      desc ChatGPT ignites the generative AI revolution
       icon mdi/brain
 theme
   palette #3b82f6 #8b5cf6 #f97316`
   },
   {
     id: 'swot-analysis',
-    name: 'SWOT分析',
-    description: '战略分析框架',
-    userMessage: '请帮我生成一个SWOT分析幻灯片，用于战略规划',
+    name: 'SWOT Analysis',
+    description: 'Strategic analysis framework',
+    userMessage: 'Please generate a SWOT analysis slide for strategic planning.',
     slides: `infographic compare-swot
 data
   title SWOT Analysis
@@ -71,9 +71,9 @@ theme
   },
   {
     id: 'project-roadmap',
-    name: '项目路线图',
-    description: '项目阶段和里程碑',
-    userMessage: '请帮我生成一个项目路线图，展示关键阶段和时间节点',
+    name: 'Project Roadmap',
+    description: 'Project phases and milestones',
+    userMessage: 'Please generate a project roadmap showing key phases and timelines.',
     slides: `infographic sequence-roadmap-vertical-simple
 data
   title Project Roadmap
@@ -96,9 +96,9 @@ theme
   },
   {
     id: 'market-share',
-    name: '市场份额',
-    description: '市场占比分析',
-    userMessage: '请帮我生成一个市场份额分析图表，展示各品牌占比',
+    name: 'Market Share',
+    description: 'Market share analysis',
+    userMessage: 'Please generate a market share analysis chart showing brand percentages.',
     slides: `infographic chart-pie-donut-plain-text
 data
   title Market Share
@@ -121,9 +121,9 @@ theme
   },
   {
     id: 'core-values',
-    name: '核心价值观',
-    description: '企业文化展示',
-    userMessage: '请帮我生成一个核心价值观展示幻灯片',
+    name: 'Core Values',
+    description: 'Showcasing corporate culture',
+    userMessage: 'Please generate a slide showing our core values.',
     slides: `infographic list-grid-badge-card
 data
   title Core Values
@@ -146,13 +146,13 @@ theme
   },
   {
     id: 'timeline-history',
-    name: '历史时间轴',
-    description: '公司发展历程',
-    userMessage: '请帮我生成一个公司发展历程的时间轴',
+    name: 'Historical Timeline',
+    description: 'Company development history',
+    userMessage: 'Please generate a timeline of our company history.',
     slides: `infographic sequence-color-snake-steps-horizontal-icon-line
 data
   title Our Journey
-  desc Company milestones over years
+  desc Company milestones over the years
   items
     - label 2015
       desc Company founded
@@ -174,9 +174,9 @@ theme
   },
   {
     id: 'process-flow',
-    name: '流程图',
-    description: '业务流程展示',
-    userMessage: '请帮我生成一个业务流程图，展示工作流程',
+    name: 'Process Flow',
+    description: 'Business process overview',
+    userMessage: 'Please generate a business process flow diagram showing the workflow.',
     slides: `infographic sequence-zigzag-steps-underline-text
 data
   title Workflow Process
@@ -202,9 +202,9 @@ theme
   },
   {
     id: 'comparison',
-    name: '对比分析',
-    description: '产品或方案对比',
-    userMessage: '请帮我生成一个产品对比分析图表',
+    name: 'Comparison Analysis',
+    description: 'Product or solution comparison',
+    userMessage: 'Please generate a product comparison analysis chart.',
     slides: `infographic compare-binary-horizontal-badge-card-arrow
 data
   title Product Comparison
@@ -224,9 +224,9 @@ theme
   },
   {
     id: 'data-statistics',
-    name: '数据统计',
-    description: '关键指标展示',
-    userMessage: '请帮我生成一个数据统计图表，展示关键业务指标',
+    name: 'Data Statistics',
+    description: 'Displaying key metrics',
+    userMessage: 'Please generate a data statistics chart showing key business metrics.',
     slides: `infographic chart-bar-plain-text
 data
   title Key Metrics
@@ -253,9 +253,9 @@ theme
   },
   {
     id: 'organization',
-    name: '组织架构',
-    description: '团队结构展示',
-    userMessage: '请帮我生成一个组织架构图',
+    name: 'Organization Chart',
+    description: 'Team structure overview',
+    userMessage: 'Please generate an organization chart.',
     slides: `infographic hierarchy-tree-tech-style-badge-card
 data
   title Organization Structure
@@ -275,30 +275,30 @@ theme
   },
   {
     id: 'growth-trend',
-    name: '增长趋势',
-    description: '折线图展示趋势变化',
-    userMessage: '请帮我生成一个销售增长趋势折线图',
+    name: 'Growth Trend',
+    description: 'Line chart showing trends',
+    userMessage: 'Please generate a sales growth trend line chart.',
     slides: `infographic chart-line-plain-text
 data
-  title 销售增长趋势
-  desc 2024年月度销售数据
+  title Sales Growth Trend
+  desc Monthly sales data for 2024
   items
-    - label 1月
+    - label Jan
       value 120
       icon mdi/trending-up
-    - label 2月
+    - label Feb
       value 150
       icon mdi/trending-up
-    - label 3月
+    - label Mar
       value 180
       icon mdi/trending-up
-    - label 4月
+    - label Apr
       value 220
       icon mdi/trending-up
-    - label 5月
+    - label May
       value 280
       icon mdi/trending-up
-    - label 6月
+    - label Jun
       value 350
       icon mdi/trending-up
 theme
@@ -306,85 +306,85 @@ theme
   },
   {
     id: 'circular-process',
-    name: '循环流程',
-    description: '圆形循环展示',
-    userMessage: '请帮我生成一个产品开发循环流程图',
+    name: 'Circular Process',
+    description: 'Circular cycle demonstration',
+    userMessage: 'Please generate a product development circular process diagram.',
     slides: `infographic sequence-circular-simple
 data
-  title 产品开发循环
-  desc 持续改进的迭代流程
+  title Product Development Cycle
+  desc Iterative process for continuous improvement
   items
-    - label 需求分析
-      desc 了解用户需求
+    - label Requirement Analysis
+      desc Understand user needs
       icon mdi/book-open
-    - label 产品设计
-      desc 创建原型和设计
+    - label Product Design
+      desc Create prototypes and design
       icon mdi/palette
-    - label 开发实现
-      desc 编写代码实现功能
+    - label Development
+      desc Write code to implement features
       icon mdi/code-braces
-    - label 测试验证
-      desc 质量保证和修复
+    - label Testing
+      desc Quality assurance and fixes
       icon mdi/test-tube
-    - 发布上线
-      desc 部署到生产环境
+    - label Deployment
+      desc Deploy to production environment
       icon mdi/rocket-launch
 theme
   palette #3b82f6 #06b6d4 #10b981 #ec4899 #f59e0b`
   },
   {
     id: 'product-compare',
-    name: '产品对比',
-    description: '二选一对比分析',
-    userMessage: '请帮我生成两个产品的对比分析',
+    name: 'Product Comparison',
+    description: 'Either-or comparison analysis',
+    userMessage: 'Please generate a comparison analysis between two products.',
     slides: `infographic compare-binary-horizontal-simple-fold
 data
-  title 产品特性对比
-  desc 核心功能分析
+  title Product Features Comparison
+  desc Core functionality analysis
   items
-    - label 产品A
-      desc 经济实惠的选择
+    - label Product A
+      desc The affordable choice
       icon mdi/star
-    - label 产品B
-      desc 高端专业的选择
+    - label Product B
+      desc The premium professional choice
       icon mdi/star-circle
 theme
   palette #3b82f6 #8b5cf6`
   },
   {
     id: 'quadrant-analysis',
-    name: '四象限分析',
-    description: '战略矩阵分析',
-    userMessage: '请帮我生成一个四象限战略分析图',
+    name: 'Quadrant Analysis',
+    description: 'Strategic matrix analysis',
+    userMessage: 'Please generate a four-quadrant strategic analysis diagram.',
     slides: `infographic quadrant-quarter-simple-card
 data
-  title 战略四象限分析
-  desc 市场机会评估
+  title Strategic Quadrant Analysis
+  desc Market opportunity assessment
   items
-    - label 高增长-高份额
-      desc 明星业务
+    - label High Growth - High Share
+      desc Star Business
       icon mdi/star
-    - label 高增长-低份额
-      desc 问题业务
+    - label High Growth - Low Share
+      desc Question Mark
       icon mdi/help-circle
-    - label 低增长-高份额
-      desc 现金牛
+    - label Low Growth - High Share
+      desc Cash Cow
       icon mdi/cash
-    - label 低增长-低份额
-      desc 瘦狗业务
+    - label Low Growth - Low Share
+      desc Dog Business
       icon mdi/paw
 theme
   palette #10b981 #3b82f6 #f59e0b #ef4444`
   },
   {
     id: 'column-chart',
-    name: '柱状图',
-    description: '数据对比展示',
-    userMessage: '请帮我生成一个季度业绩对比柱状图',
+    name: 'Column Chart',
+    description: 'Data comparison display',
+    userMessage: 'Please generate a quarterly performance comparison column chart.',
     slides: `infographic chart-column-simple
 data
-  title 季度业绩对比
-  desc 2024年各季度表现
+  title Quarterly Performance Comparison
+  desc Performance across quarters in 2024
   items
     - label Q1
       value 450
@@ -403,56 +403,56 @@ theme
   },
   {
     id: 'pyramid-structure',
-    name: '金字塔结构',
-    description: '层级关系展示',
-    userMessage: '请帮我生成一个需求金字塔结构图',
+    name: 'Pyramid Structure',
+    description: 'Hierarchical relationship display',
+    userMessage: 'Please generate a needs pyramid structure diagram.',
     slides: `infographic sequence-pyramid-simple
 data
-  title 用户需求金字塔
-  desc 从基础到高级需求
+  title User Needs Pyramid
+  desc From basic to advanced needs
   items
-    - label 安全需求
-      desc 最基础的保障
+    - label Security Needs
+      desc The most fundamental guarantee
       icon mdi/shield-check
-    - label 功能需求
-      desc 核心功能实现
+    - label Functional Needs
+      desc Core feature implementation
       icon mdi/cog
-    - label 易用性
-      desc 良好的用户体验
+    - label Usability
+      desc Good user experience
       icon mdi/thumb-up
-    - label 个性化
-      desc 定制化服务
+    - label Personalization
+      desc Customized services
       icon mdi/account-circle
-    - label 自我实现
-      desc 用户价值最大化
+    - label Self actualization
+      desc Maximizing user value
       icon mdi/star
 theme
   palette #3b82f6 #8b5cf6 #f59e0b #ec4899 #ef4444`
   },
   {
     id: 'step-process',
-    name: '步骤流程',
-    description: ' ascending 步骤展示',
-    userMessage: '请帮我生成一个 ascending 步骤流程图',
+    name: 'Step Process',
+    description: 'Ascending step demonstration',
+    userMessage: 'Please generate an ascending step process diagram.',
     slides: `infographic sequence-ascending-steps
 data
-  title 项目实施步骤
-  desc 从计划到完成
+  title Project Implementation Steps
+  desc From planning to completion
   items
-    - label 第一步
-      desc 项目规划
+    - label Step 1
+      desc Project Planning
       icon mdi/clipboard-text
-    - label 第二步
-      desc 资源准备
+    - label Step 2
+      desc Resource Preparation
       icon mdi/package
-    - label 第三步
-      desc 执行实施
+    - label Step 3
+      desc Execution
       icon mdi/play-circle
-    - label 第四步
-      desc 质量检查
+    - label Step 4
+      desc Quality Check
       icon mdi/check-circle
-    - label 第五步
-      desc 项目交付
+    - label Step 5
+      desc Project Delivery
       icon mdi/rocket
 theme
   palette #06b6d4 #10b981 #3b82f6 #8b5cf6 #f59e0b`

@@ -7,7 +7,7 @@ import {Infographic} from '@antv/infographic'
 export const useAppStore = defineStore('app-store', () => {
   // --- UI State ---
   // Load default locale from environment variable
-  const defaultLocale = (import.meta.env.VITE_DEFAULT_LOCALE || 'zh') as 'zh' | 'en'
+  const defaultLocale = 'en'
   const locale = useStorage<'zh' | 'en'>('langchat-slides-locale', defaultLocale)
 
   // Defaults to Dark Mode
@@ -23,8 +23,8 @@ export const useAppStore = defineStore('app-store', () => {
   // --- API State ---
   // Load defaults from environment variables
   const defaultApiKey = import.meta.env.VITE_OPENAI_API_KEY
-  const defaultBaseUrl = import.meta.env.VITE_OPENAI_BASE_URL
-  const defaultModel = import.meta.env.VITE_OPENAI_MODEL
+  const defaultBaseUrl = import.meta.env.VITE_OPENAI_BASE_URL || 'https://openrouter.ai/api/v1'
+  const defaultModel = import.meta.env.VITE_OPENAI_MODEL || 'google/gemini-2.5-pro'
 
   const apiKey = useStorage('langchat-slides-apikey-v1', defaultApiKey)
   const baseUrl = useStorage('langchat-slides-baseurl-v1', defaultBaseUrl)
@@ -122,8 +122,8 @@ export const useAppStore = defineStore('app-store', () => {
   function addEmptySlide() {
     const newSlide: Slide = {
       id: `slide-${Date.now()}`,
-      content: 'infographic list-row-simple-horizontal-arrow\ndata\n  title 新幻灯片\n  desc 幻灯片描述\n  items\n    - label 项目 1\n      desc 描述 1\n      icon mdi/web',
-      syntax: 'infographic list-row-simple-horizontal-arrow\ndata\n  title 新幻灯片\n  desc 幻灯片描述\n  items\n    - label 项目 1\n      desc 描述 1\n      icon mdi/web'
+      content: 'infographic list-row-simple-horizontal-arrow\ndata\n  title New Slide\n  desc Slide description\n  items\n    - label Item 1\n      desc Description 1\n      icon mdi/web',
+      syntax: 'infographic list-row-simple-horizontal-arrow\ndata\n  title New Slide\n  desc Slide description\n  items\n    - label Item 1\n      desc Description 1\n      icon mdi/web'
     }
     
     // 追加模式

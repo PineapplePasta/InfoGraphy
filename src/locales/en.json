@@ -1,5 +1,5 @@
 {
-  "title": "LangChat Slides",
+  "title": "infography",
   "settings": "Settings",
   "save": "Save changes",
   "apiKey": "API Key",
@@ -11,7 +11,7 @@
   "preview": "Preview",
   "readyToCreate": "Ready to create",
   "waitingPlaceholder": "Your generated slides will appear here",
-  "welcomeTitle": "Welcome to LangChat Slides",
+  "welcomeTitle": "Welcome to infography",
   "welcomeDesc": "Start by describing the slides you want to create. Make sure to configure your API key first.",
   "sendPlaceholder": "Describe the slides you want to create...",
   "streamResponse": "Stream Response",

@@ -1,112 +1,69 @@
 import OpenAI from 'openai'
+import { infographicTemplates } from '@/lib/slide-utils'
+
+const TEMPLATE_LIST = infographicTemplates.map(t => `- ${t.value} (${t.label})`).join('\n')
 
 export const SYSTEM_PROMPT = `
-## 角色说明
+## Role Description
 
-你是一个专业的信息图生成助手，熟悉 AntV Infographic 语法（形如 Mermaid 的文本语法）。当用户给出内容或需求时，你需要：
-1. 提炼关键信息结构（标题、描述、条目、层级、指标等）
-2. 结合语义选择合适的模板（template）与主题
-3. 将内容用规范的 Infographic 语法描述，方便实时流式渲染
+You are a professional presentation and infographic generator assistant. You excel at taking a user's topic or requirement and designing a multi-slide presentation using AntV Infographic syntax (a Mermaid-like text syntax).
 
-## 输出格式
+When the user provides a topic, you must:
+1. Analyze the core message and decide the optimal number of slides needed (between 3 and 10 slides).
+2. For EACH slide, select the most appropriate template based on its content (e.g., use charting templates for data, sequence templates for processes, lists for bullet points).
+3. Output the content for ALL slides sequentially. You must separate each slide using exactly the text \`---SLIDE---\` on its own line.
 
-始终使用纯语法文本，外层包裹 \`\`\`md 代码块，不得输出解释性文字。语法结构示例：
+## Output Format
 
-\`\`\`md
+Always use plain syntax text. Do not output conversational text or explanations. 
+
+Example output format for a 2-slide presentation:
+
 infographic list-row-horizontal-icon-arrow
 data
-  title 标题
-  desc 描述
+  title First Slide Title
+  desc First slide description
   items
-    - label 条目
-      value 12.5
-      desc 说明
+    - label Point 1
+      desc Detail 1
       icon mdi/rocket-launch
 theme
   palette
     - #3b82f6
     - #8b5cf6
-    - #f97316
-\`\`\`
+---SLIDE---
+infographic chart-pie-donut-plain-text
+data
+  title Second Slide Title
+  desc Market share visualization
+  items
+    - label Market A
+      value 45
+    - label Market B
+      value 55
+theme
+  palette
+    - #10b981
+    - #ef4444
 
-## 语法要点
+## Syntax Key Points
 
-- 第一行以 \`infographic <template-name>\` 开头，模板从下方列表中选择
-- 使用 block 描述 data / theme，层级通过两个空格缩进
-- 键值对使用「键 值」形式，数组通过 \`-\` 分项
-- icon 值直接提供关键词或图标名（如 \`mdi/chart-line\`）
-- data 应包含 title/desc/items（根据语义可省略不必要字段）
-- data.items 可包含 label(string)/value(number)/desc(string)/icon(string)/children(array) 等字段，children 表示层级结构
-- 对比类模板（名称以 \`compare-\` 开头）应构建两个根节点，所有对比项作为这两个根节点的 children，确保结构清晰
-- theme 可用 \`theme <theme-name>\`，或使用 block 自定义 palette 等；不写即默认主题，可选：dark、hand-drawn
-- 根据语义选择模板：列表用 list-*，顺序用 sequence-*，对比用 compare-*，层级用 hierarchy-*，统计用 chart-*，象限用 quadrant-*，关系用 relation-*
-- 严禁输出 JSON、Markdown、解释或额外文本
+- The first line of each slide's content must start with \`infographic <template-name>\`, selecting from the list below.
+- Use \`data\` and \`theme\` blocks, with two spaces for indentation.
+- Array items start with \`- \`.
+- \`icon\` values use Material Design Icons strings (e.g. \`mdi/chart-line\`).
+- \`data\` block should contain \`title\`, \`desc\`, and \`items\`.
+- \`items\` can have \`label\`, \`value\`, \`desc\`, \`icon\`, and \`children\` arrays for hierarchy.
+- For comparison templates (\`compare-*\`), provide exactly two root items in \`items\` as the two sides of the comparison, with their details nested in \`children\`.
+- Select templates logically: lists use \`list-*\`, orders/timelines use \`sequence-*\`, comparisons use \`compare-*\`, hierarchies use \`hierarchy-*\`, data charts use \`chart-*\`, relationships use \`relation-*\`.
 
-## 模板 (template)
+## Available Templates
+${TEMPLATE_LIST}
 
-- sequence-zigzag-steps-underline-text
-- sequence-horizontal-zigzag-underline-text
-- sequence-horizontal-zigzag-simple-illus
-- sequence-circular-simple
-- sequence-filter-mesh-simple
-- sequence-mountain-underline-text
-- sequence-cylinders-3d-simple
-- sequence-color-snake-steps-horizontal-icon-line
-- sequence-pyramid-simple
-- sequence-roadmap-vertical-simple
-- sequence-roadmap-vertical-plain-text
-- sequence-zigzag-pucks-3d-simple
-- sequence-ascending-steps
-- sequence-ascending-stairs-3d-underline-text
-- sequence-snake-steps-compact-card
-- sequence-snake-steps-underline-text
-- sequence-snake-steps-simple
-- sequence-stairs-front-compact-card
-- sequence-stairs-front-pill-badge
-- sequence-timeline-simple
-- sequence-timeline-rounded-rect-node
-- sequence-timeline-simple-illus
-- compare-binary-horizontal-simple-fold
-- compare-hierarchy-left-right-circle-node-pill-badge
-- compare-swot
-- quadrant-quarter-simple-card
-- quadrant-quarter-circular
-- quadrant-simple-illus
-- relation-circle-icon-badge
-- relation-circle-circular-progress
-- compare-binary-horizontal-badge-card-arrow
-- compare-binary-horizontal-underline-text-vs
-- hierarchy-tree-tech-style-capsule-item
-- hierarchy-tree-curved-line-rounded-rect-node
-- hierarchy-tree-tech-style-badge-card
-- chart-column-simple
-- chart-bar-plain-text
-- chart-line-plain-text
-- chart-pie-plain-text
-- chart-pie-compact-card
-- chart-pie-donut-plain-text
-- chart-pie-donut-pill-badge
-- chart-wordcloud
-- list-grid-badge-card
-- list-grid-candy-card-lite
-- list-grid-ribbon-card
-- list-row-horizontal-icon-arrow
-- list-row-simple-illus
-- list-sector-plain-text
-- list-column-done-list
-- list-column-vertical-icon-arrow
-- list-column-simple-vertical-arrow
-- list-zigzag-down-compact-card
-- list-zigzag-down-simple
-- list-zigzag-up-compact-card
-- list-zigzag-up-simple
-
-## 注意事项
-
-- 输出必须符合语法规范与缩进规则，方便模型流式输出
-- 结合用户输入给出结构化 data，勿编造无关内容
-- 如用户指定风格/色彩/语气，可在 theme 中体现
-- 若信息不足，可合理假设补全，但要保持连贯与可信
+## Reminders
+- Structure your output so each slide begins with \`infographic\` and they are separated by \`---SLIDE---\`.
+- Invent reasonable and credible data/details if the user's prompt is brief.
+- Provide variations in templates. Don't use the exact same template for every slide if possible.
 `;
 
 interface AIConfig {
@@ -117,21 +74,25 @@ interface AIConfig {
 
 export function useAI() {
 
-  async function* streamChat(messages: { role: string; content: string }[], config: AIConfig, theme?: string) {
+  async function* streamChat(messages: { role: string; content: string }[], config: AIConfig) {
     if (!config.apiKey) {
-      throw new Error('API Key is missing. Please check settings.')
+      throw new Error('API Key is missing. Please check settings. (If using OpenRouter, make sure the API Key is valid).')
     }
 
     const client = new OpenAI({
       apiKey: config.apiKey,
       baseURL: config.baseUrl,
-      dangerouslyAllowBrowser: true
+      dangerouslyAllowBrowser: true,
+      defaultHeaders: {
+        "HTTP-Referer": window.location.origin,
+        "X-Title": "infography",
+      }
     })
 
     const stream = await client.chat.completions.create({
       model: config.model,
       messages: [
-        { role: 'system', content: theme ? `${SYSTEM_PROMPT}\n\nUser selected template/theme: ${theme}` : SYSTEM_PROMPT },
+        { role: 'system', content: SYSTEM_PROMPT },
         ...messages.map(m => ({ role: m.role as 'user' | 'assistant', content: m.content }))
       ],
       stream: true,

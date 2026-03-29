@@ -93,7 +93,7 @@ function handleSelectExample(example: Example) {
     <DropdownMenuContent class="w-72">
       <DropdownMenuLabel class="flex items-center gap-2">
         <Sparkles class="h-4 w-4" />
-        选择示例
+        Select Example
       </DropdownMenuLabel>
       <DropdownMenuSeparator />
       <DropdownMenuItem

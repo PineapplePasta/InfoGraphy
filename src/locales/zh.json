@@ -1,5 +1,5 @@
 {
-  "title": "LangChat 幻灯片",
+  "title": "infography",
   "settings": "设置",
   "save": "保存修改",
   "apiKey": "API 密钥",
@@ -11,7 +11,7 @@
   "preview": "预览",
   "readyToCreate": "准备创建",
   "waitingPlaceholder": "生成的幻灯片将显示在这里",
-  "welcomeTitle": "欢迎使用 LangChat Slides",
+  "welcomeTitle": "欢迎使用 infography",
   "welcomeDesc": "通过描述您想要的幻灯片开始。请先确保配置了 API 密钥。",
   "sendPlaceholder": "描述您想创建的幻灯片...",
   "streamResponse": "流式响应",
